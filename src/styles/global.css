@@ -1,0 +1,154 @@
+/* The whole design lives in this file. Colors and fonts are the variables below. */
+:root {
+  --paper: #f6f3ec;
+  --ink: #1d1c1a;
+  --muted: #6b675f;
+  --rule: #d9d4c7;
+  --accent: #b4431f;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161513;
+    --ink: #e9e5db;
+    --muted: #9a958a;
+    --rule: #33302a;
+    --accent: #e8825c;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 2.5rem 1.25rem 3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+header,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+header .name {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+nav a:hover,
+nav a[aria-current='page'] {
+  color: var(--accent);
+}
+
+main {
+  padding: 3.5rem 0 4rem;
+}
+
+footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 7vw, 3rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 3rem 0 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+p {
+  margin: 0 0 1.25rem;
+  text-wrap: pretty;
+}
+
+.lede {
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+
+ul.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.plain li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
