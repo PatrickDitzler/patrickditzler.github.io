@@ -20,6 +20,17 @@ The owner set these rules for all text on the site:
 - Not verbose and not bragging. State what a thing is and does; let the work impress.
 - Every project says why it matters: who it helps and what they can do with it.
 - Do not repeat the same idea or phrase across a page or between Home and About.
+- It must read like a person's blog, not like generated copy (owner's request, 2026-12-06).
+  First person, dry, a little self-deprecating; the owner's own line "too many hobbies and
+  not enough time" sets the tone. In practice:
+  - Prose over bullets. No bold lead-ins on every item, no three-part lists for rhythm.
+  - Name specific things (the candy survey, the blood pressure result) instead of
+    summarising in the abstract.
+  - Allow an opinion and an honest limit ("sometimes it means less than you'd hope").
+  - Uneven sentence lengths, contractions, plain headings such as "What's inside".
+  - No em dashes, no slogans, no "not just X but Y".
+- Never invent the owner's motives, history or opinions. If a first-person claim is a guess,
+  tell the owner so they can confirm or change it.
 
 ## Work entries
 
@@ -28,8 +39,9 @@ every piece, grouped by kind. The kinds and their order are in `src/site.ts`.
 
 - **Add a piece:** create `src/content/work/<name>.md`. The fields are defined and
   explained in `src/content.config.ts`. The file name becomes the address `/work/<name>/`.
-- **Body structure:** the `summary` field says what it is. The body then has three short
-  sections: "Why it matters", "What's in it", "Try it" (or "See it" for art).
+- **Body structure:** the `summary` field says what it is in one line. The body opens with
+  a few sentences on why it matters, with no heading, then "What's inside" and "Where to
+  start" (or "See it" for art). Use `data-science-playbook.md` as the model.
 - **Drafts:** `draft: true` shows the piece in `npm run dev` only. It is left out of the
   published site, and the Work link in the navigation stays hidden while every piece is a
   draft. The draft's text is still readable in the public repository once pushed.
