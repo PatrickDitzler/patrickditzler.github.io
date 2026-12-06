@@ -4,8 +4,14 @@ export const site = {
   description: 'Software, art, and other work by Patrick Ditzler.',
   github: 'https://github.com/patrickditzler',
   // Pages listed in the top navigation, in order.
+  // Work is hidden automatically while it has no published entries.
   nav: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
+    { label: 'Work', href: '/work/' },
   ],
 };
+
+// The kinds of work, in the order they appear on the Work page.
+// A work entry must use names from this list. Add a new kind here first.
+export const kinds = ['Software', 'Data science', 'Art', 'Design'] as const;

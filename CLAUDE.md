@@ -12,6 +12,33 @@ https://patrickditzler.github.io (repository `patrickditzler/patrickditzler.gith
 - Never invent biography, work history, or project details. Ask, or leave a
   `<!-- PLACEHOLDER: ... -->` comment.
 
+## Writing
+
+The owner set these rules for all text on the site:
+
+- Clear, simple language. Short sentences. No jargon without a plain explanation.
+- Not verbose and not bragging. State what a thing is and does; let the work impress.
+- Every project says why it matters: who it helps and what they can do with it.
+- Do not repeat the same idea or phrase across a page or between Home and About.
+
+## Work entries
+
+The portfolio will cover software, data science, art, design and more. One Work page lists
+every piece, grouped by kind. The kinds and their order are in `src/site.ts`.
+
+- **Add a piece:** create `src/content/work/<name>.md`. The fields are defined and
+  explained in `src/content.config.ts`. The file name becomes the address `/work/<name>/`.
+- **Body structure:** the `summary` field says what it is. The body then has three short
+  sections: "Why it matters", "What's in it", "Try it" (or "See it" for art).
+- **Drafts:** `draft: true` shows the piece in `npm run dev` only. It is left out of the
+  published site, and the Work link in the navigation stays hidden while every piece is a
+  draft. The draft's text is still readable in the public repository once pushed.
+- Do not publish a page for a project whose repository is still private.
+
+`data-science-playbook.md` was published on 2026-12-06. Its counts (27 examples, 10 topics,
+25 templates, 6 app pages, 4 reviewers) were taken from the repository that day. Recheck
+them if the playbook changes.
+
 ## Layout
 
 - `src/site.ts`: site name, description, links, and the navigation list.

@@ -1,0 +1,62 @@
+---
+// This one file builds the Work list (/work/) and every project page (/work/<name>/).
+// With no visible entries it builds nothing, so an empty Work page is never published.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { kinds } from '../../site';
+import { getWork } from '../../work';
+
+export async function getStaticPaths() {
+  const entries = await getWork();
+  if (entries.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { entries, entry: undefined } },
+    ...entries.map((entry) => ({ params: { slug: entry.id }, props: { entries, entry } })),
+  ];
+}
+
+const { entries, entry } = Astro.props;
+const groups = kinds
+  // Each piece is listed once, under its first kind, so nothing repeats.
+  .map((kind) => ({ kind, items: entries.filter((e) => e.data.kinds[0] === kind) }))
+  .filter((group) => group.items.length > 0);
+const { Content } = entry ? await render(entry) : { Content: null };
+---
+
+{
+  entry && Content ? (
+    <Base title={entry.data.title} description={entry.data.summary}>
+      {entry.data.draft && <p class="draft">Draft. Only visible on this computer.</p>}
+      <p class="kinds">{entry.data.kinds.join(' · ')}</p>
+      <h1>{entry.data.title}</h1>
+      <p class="lede">{entry.data.summary}</p>
+      <Content />
+      {entry.data.repo && (
+        <p>
+          <a href={entry.data.repo}>See the code on GitHub</a>
+        </p>
+      )}
+    </Base>
+  ) : (
+    <Base title="Work" description="Things Patrick Ditzler has made.">
+      <h1>Work</h1>
+      {groups.map((group) => (
+        <section>
+          <h2>{group.kind}</h2>
+          <ul class="plain">
+            {group.items.map((item) => (
+              <li>
+                <a href={`/work/${item.id}/`}>{item.data.title}</a>
+                {item.data.kinds.length > 1 && (
+                  <span class="kinds also">Also {item.data.kinds.slice(1).join(', ').toLowerCase()}</span>
+                )}
+                {item.data.draft && <span class="draft">Draft</span>}
+                <p class="summary">{item.data.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </Base>
+  )
+}

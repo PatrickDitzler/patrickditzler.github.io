@@ -1,5 +1,6 @@
 ---
 import { site } from '../site';
+import { getWork } from '../work';
 import '../styles/global.css';
 
 interface Props {
@@ -10,6 +11,11 @@ interface Props {
 const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const current = Astro.url.pathname;
+
+// Hide the Work link until there is something to show.
+const hasWork = (await getWork()).length > 0;
+const nav = site.nav.filter((item) => item.href !== '/work/' || hasWork);
+const isCurrent = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
 ---
 
 <!doctype html>
@@ -30,8 +36,8 @@ const current = Astro.url.pathname;
       <a class="name" href="/">{site.name}</a>
       <nav aria-label="Main">
         {
-          site.nav.map((item) => (
-            <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+          nav.map((item) => (
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
               {item.label}
             </a>
           ))

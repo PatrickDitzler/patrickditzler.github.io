@@ -148,6 +148,58 @@ ul.plain li {
   border-bottom: 1px solid var(--rule);
 }
 
+ul.plain li a {
+  font-size: 1.3125rem;
+}
+
+.summary {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Lists inside project pages. */
+main ul:not(.plain) {
+  margin: 0 0 1.25rem;
+  padding-left: 1.1rem;
+}
+
+main ul:not(.plain) li {
+  margin-bottom: 0.35rem;
+}
+
+main ul:not(.plain) li::marker {
+  color: var(--accent);
+}
+
+.kinds,
+.draft {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.kinds {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.draft {
+  color: var(--accent);
+}
+
+span.draft,
+span.also {
+  margin-left: 0.75rem;
+}
+
+p.draft {
+  margin: 0 0 2rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--accent);
+}
+
 img {
   max-width: 100%;
   height: auto;
