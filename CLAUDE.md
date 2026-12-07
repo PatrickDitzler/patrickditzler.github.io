@@ -5,8 +5,19 @@ https://patrickditzler.github.io (repository `patrickditzler/patrickditzler.gith
 
 ## Principles
 
-- Simple and low-design. One column, system fonts, no images unless they are the content.
-- Fast. Pages ship no JavaScript by default. Add a framework component (e.g. React) only for
+- Simple and low-design, in the style of shadcn/ui: neutral greys, system sans-serif, thin
+  borders, soft corners, no accent color. One column, no images unless they are the content.
+  This is plain CSS that imitates the look; shadcn, Tailwind and React are not installed.
+- Light and dark themes. The site follows the visitor's system setting, and the button in
+  the header overrides it and remembers the choice. Any new color must be set for both.
+- Highly accessible (owner's requirement). Keep to WCAG 2.2 AA at least:
+  - text contrast 4.5:1 or better in both themes;
+  - everything works by keyboard, with a visible focus ring and the skip link first;
+  - one `h1` per page, headings in order, landmarks (`header`, `nav`, `main`, `footer`);
+  - links and buttons at least 24px tall, and never marked by color alone;
+  - every image has `alt` text that says what it shows; decorative ones use `alt=""`;
+  - the site must still read correctly with JavaScript off.
+- Fast. The only JavaScript is the few lines for the theme button in `Base.astro`. Add a framework component (e.g. React) only for
   something truly interactive, and load it with a `client:visible` or `client:idle` directive.
 - No new dependencies without asking the owner first.
 - Never invent biography, work history, or project details. Ask, or leave a

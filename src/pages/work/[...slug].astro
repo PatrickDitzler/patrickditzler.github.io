@@ -27,7 +27,11 @@ const { Content } = entry ? await render(entry) : { Content: null };
   entry && Content ? (
     <Base title={entry.data.title} description={entry.data.summary}>
       {entry.data.draft && <p class="draft">Draft. Only visible on this computer.</p>}
-      <p class="kinds">{entry.data.kinds.join(' · ')}</p>
+      <ul class="badges" aria-label="Kind of work">
+        {entry.data.kinds.map((kind) => (
+          <li class="badge">{kind}</li>
+        ))}
+      </ul>
       <h1>{entry.data.title}</h1>
       <p class="lede">{entry.data.summary}</p>
       <Content />
@@ -46,11 +50,16 @@ const { Content } = entry ? await render(entry) : { Content: null };
           <ul class="plain">
             {group.items.map((item) => (
               <li>
-                <a href={`/work/${item.id}/`}>{item.data.title}</a>
-                {item.data.kinds.length > 1 && (
-                  <span class="kinds also">Also {item.data.kinds.slice(1).join(', ').toLowerCase()}</span>
-                )}
-                {item.data.draft && <span class="draft">Draft</span>}
+                <div class="card-top">
+                  <a href={`/work/${item.id}/`}>{item.data.title}</a>
+                  {item.data.kinds.slice(1).map((kind) => (
+                    <span class="badge">
+                      <span class="sr-only">Also </span>
+                      {kind}
+                    </span>
+                  ))}
+                  {item.data.draft && <span class="badge draft">Draft</span>}
+                </div>
                 <p class="summary">{item.data.summary}</p>
               </li>
             ))}
