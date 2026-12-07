@@ -15,8 +15,8 @@ matches your question to the one that fits.
 
 ## What's inside
 
-- 27 worked examples across ten topics, from cleaning messy data to fine-tuning a language model
-- 25 templates to copy
+- Worked examples, from cleaning messy data to fine-tuning a language model
+- Templates to copy
 - A small app for trying a technique and watching what changes. It runs on your computer.
 - Instructions that let an AI assistant check an analysis for common mistakes
 

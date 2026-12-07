@@ -142,9 +142,10 @@ every piece, grouped by kind. The kinds and their order are in `src/site.ts`.
   draft. The draft's text is still readable in the public repository once pushed.
 - Do not publish a page for a project whose repository is still private.
 
-`data-science-playbook.md` was published on 2026-12-06. Its counts (27 examples, 10 topics,
-25 templates, 6 app pages, 4 reviewers) were taken from the repository that day. Recheck
-them if the playbook changes.
+`data-science-playbook.md` was published on 2026-12-06. It gives no counts of examples or
+templates, on purpose: the owner keeps adding to the playbook and wants the page generic so
+visitors explore the repository (2026-12-07). Do not add counts back. This is an exception
+to the "real numbers" rule, for numbers that go stale.
 
 ## Layout
 
