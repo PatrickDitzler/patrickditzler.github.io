@@ -1,0 +1,42 @@
+---
+// A numbered list of work, one row per piece. Used on Home and on the Work page.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  items: CollectionEntry<'work'>[];
+  // The number of the first row. Lets several lists on one page count on from each other.
+  start?: number;
+  // Which kinds to show as labels. Home shows all; the Work page hides the group's own kind.
+  hideKind?: string;
+}
+
+const { items, start = 1, hideKind } = Astro.props;
+const number = (i: number) => String(start + i).padStart(2, '0');
+---
+
+<ul class="rows">
+  {
+    items.map((item, i) => (
+      <li class="row">
+        <span class="row-number" aria-hidden="true">
+          {number(i)}
+        </span>
+        <a class="row-title" href={`/work/${item.id}/`}>
+          {item.data.title}
+        </a>
+        <span class="row-meta">
+          {item.data.kinds
+            .filter((kind) => kind !== hideKind)
+            .map((kind) => (
+              <span class="badge">{kind}</span>
+            ))}
+          {item.data.draft && <span class="badge draft">Draft</span>}
+          <span class="row-arrow" aria-hidden="true">
+            →
+          </span>
+        </span>
+        <p class="row-summary">{item.data.summary}</p>
+      </li>
+    ))
+  }
+</ul>
