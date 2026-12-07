@@ -241,6 +241,11 @@ footer {
   color: var(--soft);
 }
 
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
 /* ---------- Type ---------- */
 
 h1,
@@ -317,7 +322,8 @@ main > ol,
   letter-spacing: -0.01em;
 }
 
-main ul:not(.rows) {
+main ul:not(.rows),
+main ol:not(.rows) {
   margin: 0 0 1.25rem;
   padding-left: 1.25rem;
 }
@@ -496,6 +502,38 @@ img {
   transform: translateX(4px);
 }
 
+/* Timeline: the same rows with years in place of numbers, and nothing to click. */
+.timeline .row {
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
+}
+
+.timeline .row:hover {
+  background: none;
+}
+
+.timeline .row-title {
+  margin: 0;
+}
+
+.timeline .row-title::after {
+  content: none;
+}
+
+.timeline .row:hover .row-title {
+  text-decoration: none;
+}
+
+.timeline .row-meta {
+  display: block;
+  color: var(--soft);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+.timeline .row-summary {
+  max-width: 36rem;
+}
+
 /* A group of rows under a label, on the Work page. */
 .group {
   margin-top: 3.5rem;
@@ -538,6 +576,17 @@ p.draft {
 
   .row-meta .badge:not(.draft) {
     display: none;
+  }
+
+  .timeline .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline .row-meta {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: flex-start;
+    text-align: left;
   }
 }
 

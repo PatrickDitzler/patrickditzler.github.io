@@ -69,7 +69,10 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current.st
       <slot />
     </main>
     <footer>
-      <a href={site.github}>GitHub</a>
+      <span class="footer-links">
+        <a href={site.github}>GitHub</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </span>
       <span>© {new Date().getFullYear()} {site.name}</span>
     </footer>
     <script is:inline>

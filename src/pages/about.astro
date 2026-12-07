@@ -1,21 +1,95 @@
 ---
 import Base from '../layouts/Base.astro';
+
+// Work history, newest first. Facts come from the owner's LinkedIn profile and resume.
+// Keep each entry to a few plain sentences. Do not add anything he has not written himself.
+// "places" link to the company's own website when the address has been checked; leave
+// "url" out when it has not. "text" may contain a link, so it is written as HTML.
+const history = [
+  {
+    years: '2026 to now',
+    role: 'Product Director, Core Platform',
+    places: [{ name: 'Red Rover', url: 'https://www.redroverk12.com/' }],
+    text: 'Where I work now.',
+  },
+  {
+    years: '2024 to 2026',
+    role: 'Product manager',
+    places: [{ name: 'Everway', url: 'https://www.everway.com/' }],
+    text: 'Internal tools first, then identity and access, where I set the plan for one login across more than 20 products. I finished on the internal AI portfolio. I led six projects there, and stopped or declined four proposals that would have cost more than they returned.',
+  },
+  {
+    years: '2019 to 2024',
+    role: 'Business analyst, then manager',
+    places: [{ name: 'Everway', url: 'https://www.everway.com/' }],
+    text: 'I wrote requirements and designed screens for students, teachers and administrators. A calendar planning tool went from idea to launch in six months. Later I managed three analysts who covered seven products.',
+  },
+  {
+    years: '2012 to 2019',
+    role: 'Full stack developer',
+    places: [
+      // ProgressBook was bought by Frontline Education after he left; this is its page there.
+      {
+        name: 'ProgressBook',
+        url: 'https://www.frontlineeducation.com/what-we-do/student-management/student-information-system/ohio-sis/',
+      },
+      { name: 'Banyan Technology', url: 'https://banyantechnology.com/' },
+      { name: 'Everway', url: 'https://www.everway.com/' },
+    ],
+    text: "I started as a co-op at ProgressBook in 2012 and went full time in 2014. School software, then freight, then school software again. At ProgressBook I designed the first mobile app for its student information system. At Banyan I built the carrier integrations for comparing freight rates and booking shipments. On the side I built an internal banking portal for <a href='https://www.heritageibt.com/'>Heritage Bank</a> in Belize, as its only developer.",
+  },
+  {
+    years: '2006 to 2014',
+    role: 'IT technician, then project manager',
+    places: [{ name: 'G&G Inc.', url: 'https://www.tccohio.com/ggedtech' }],
+    text: 'IT and AV installs in more than 200 K-12 schools, with seasonal teams of up to eight. I went part time in 2012 while I moved into software.',
+  },
+];
 ---
 
-<Base title="About" description="About Patrick Ditzler.">
+<Base title="About" description="About Patrick Ditzler: product director, former developer.">
   <h1>About me</h1>
 
-  <p class="lede">I live in Ohio and work from home with data.</p>
-
-  <p>
-    The <a href="/work/data-science-playbook/">Data Science Playbook</a> is the one data project
-    on this site so far.
+  <p class="lede">
+    I'm a product director at <a href="https://www.redroverk12.com/">Red Rover</a>, working on
+    its core platform. Before that I spent eight years
+    at <a href="https://www.everway.com/">Everway</a>, where I started as a developer and ended up
+    leading its internal AI projects.
   </p>
 
   <p>
-    My wife and I are setting up a small woodworking and custom crafts shop in our garage. I
-    used to skate, too.
+    I started writing software in 2012 as a co-op and kept at it until 2019, when I moved into
+    product. I still build things on the side, and those end up under <a href="/work/">Work</a>.
   </p>
 
-  <p>I have too many hobbies and not enough time, and I keep picking up new ones.</p>
+  <p>
+    I studied computer science and engineering at
+    the <a href="https://www.utoledo.edu/">University of Toledo</a>. In 2025 I finished a master's in
+    data science and an MBA at <a href="https://www.eastern.edu/">Eastern University</a>.
+  </p>
+
+  <section class="section" aria-labelledby="history">
+    <h2 class="section-title" id="history">
+      <span class="soft">How I</span> got here
+    </h2>
+    <ol class="rows timeline">
+      {
+        history.map((item) => (
+          <li class="row">
+            <span class="row-number">{item.years}</span>
+            <h3 class="row-title">{item.role}</h3>
+            <span class="row-meta">
+              {item.places.map((place, i) => (
+                <>
+                  {i > 0 && ', '}
+                  {place.url ? <a href={place.url}>{place.name}</a> : place.name}
+                </>
+              ))}
+            </span>
+            <p class="row-summary" set:html={item.text} />
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 </Base>

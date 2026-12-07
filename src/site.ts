@@ -3,6 +3,7 @@ export const site = {
   name: 'Patrick Ditzler',
   description: 'Software, art, and other work by Patrick Ditzler.',
   github: 'https://github.com/patrickditzler',
+  linkedin: 'https://www.linkedin.com/in/patrickditzler/',
   // Pages listed in the top navigation, in order.
   // Work is hidden automatically while it has no published entries.
   nav: [

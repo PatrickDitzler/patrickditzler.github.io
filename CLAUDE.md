@@ -51,6 +51,13 @@ are starting a woodworking and custom crafts shop in a garage. He builds softwar
 projects and makes art on the side. He has too many hobbies. He would rather show a result
 than describe himself.
 
+Work history and education may also be used, taken from his LinkedIn profile
+(linkedin.com/in/patrickditzler) and his resume, as he asked on 2026-12-07. The About page
+holds the short version as a timeline. Keep it short: he asked for "more simple", not the
+full resume. Use the plainer numbers that appear on LinkedIn, not the larger claims in older
+resume drafts. Never publish his phone number, email address or town. His LinkedIn and
+resume disagree on the MBA's concentration, so the site just says "an MBA".
+
 ### Voice
 
 - Say the point first. Then the reason. Then the catch, if there is one.
@@ -128,6 +135,8 @@ every piece, grouped by kind. The kinds and their order are in `src/site.ts`.
 - **Body structure:** the `summary` field says what it is in one line. The body opens with
   a few sentences on why it matters, with no heading, then "What's inside" and "Where to
   start" (or "See it" for art). Use `data-science-playbook.md` as the model.
+- **Length:** short. The owner asked (2026-12-07) for why it exists, what it is used for,
+  how it helps, and a brief list of contents. About 120 words of body is the target.
 - **Drafts:** `draft: true` shows the piece in `npm run dev` only. It is left out of the
   published site, and the Work link in the navigation stays hidden while every piece is a
   draft. The draft's text is still readable in the public repository once pushed.
