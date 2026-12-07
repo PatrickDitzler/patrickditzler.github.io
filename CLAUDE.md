@@ -37,33 +37,86 @@ https://patrickditzler.github.io (repository `patrickditzler/patrickditzler.gith
 
 ## Writing
 
-The owner set these rules for all text on the site:
+The owner supplied these rules as a full editor's brief on 2026-12-07. They replace all
+earlier voice notes. The job is to sound like Patrick wrote it himself. This is not
+marketing and sells nothing.
 
-- Clear, simple language. Short sentences. No jargon without a plain explanation.
-- Not verbose and not bragging. State what a thing is and does; let the work impress.
-- Every project says why it matters: who it helps and what they can do with it.
-- Do not repeat the same idea or phrase across a page or between Home and About.
-- Write in the owner's voice. They gave this guide on 2026-12-07 after two rewrites still
-  sounded off. It was written for their messages; on the site it means:
-  - Conversational, thoughtful and direct. Never polished, corporate or like marketing
-    copy. Someone who builds things, thinking out loud with people they trust, minus the
-    filler and repetition.
-  - Lead with the point. Then the reasoning, then the trade-offs. End on a sensible next
-    step for the reader.
-  - Plain paragraphs. Bullets only for real lists of items or options.
-  - Hedge only when actually unsure ("I think", "my read is"). When sure, say it plainly.
-    Never stack hedges or put one in every paragraph.
-  - Be open about limits and what isn't done ("I haven't hosted it anywhere").
-  - Simple over clever. Real numbers and facts, not optimism ("5 to 10 minutes and under
-    1 GB", not "quick to set up").
-  - Keep it easy for the reader. Don't make them think harder than they need to.
-  - Warm, with at most one dry aside per page, never at someone's expense.
-  - Everyday words: "go through", "make sure", "figure out", "stuff". No "leverage",
-    "delve", "robust", "synergy". No exclamation points, emoji, em dashes, slogans,
-    rhetorical questions as hooks, or "not just X but Y".
-  - Say each thing once. If a sentence restates the one before it, cut it.
-- Never invent the owner's motives, history or opinions. If a first-person claim is a guess,
-  tell the owner so they can confirm or change it.
+### Facts that may be used
+
+Use only these, or what the owner gives you. Ask before putting a new personal fact on a
+public page.
+
+Patrick lives in Ohio, works remotely with data, and is a former skater. He and his wife
+are starting a woodworking and custom crafts shop in a garage. He builds software and data
+projects and makes art on the side. He has too many hobbies. He would rather show a result
+than describe himself.
+
+### Voice
+
+- Say the point first. Then the reason. Then the catch, if there is one.
+- Short sentences, plain words. Everyday verbs: figure out, go through, make sure, poke at,
+  stuff. First person. Contractions are fine.
+- Say what a thing is and what the reader gets from it. Let the work do the impressing.
+- Real numbers and facts instead of adjectives. "5 to 10 minutes and under 1 GB" beats
+  "quick to set up".
+- Be open about limits ("I haven't hosted it anywhere"). Hedge only when Patrick is
+  actually unsure, and never twice in one paragraph.
+- Dry humor, at most one aside per page, never at anyone's expense, never explained.
+- Warm but not chatty. No filler, no reassurance, no flattery of the reader.
+- Vary sentence length a little. Do not stack short punchy fragments; that is its own tic.
+
+Lines in this voice: "I like to make things." / "I only put up what turned out." /
+"Sometimes the answer means less than you'd hope." / "The code is MIT licensed, so take
+whatever's useful."
+
+### Banned words
+
+delve, dive into, deep dive, leverage, robust, seamless, journey, passionate, unlock,
+elevate, harness, empower, streamline, foster, navigate (as metaphor), landscape, tapestry,
+testament, realm, cutting-edge, state-of-the-art, game-changer, innovative, comprehensive,
+holistic, crucial, vital, pivotal, essential (as hype), world-class, best-in-class, next
+level, synergy, ecosystem (as metaphor), curated, bespoke, thoughtfully, meticulously,
+genuinely, truly, honestly, quietly, simply, "at its core", "in essence", "ultimately",
+"it's worth noting", "in today's world", "whether you're a X or a Y", "digital home",
+"my story", "my mission", "what drives me", "I believe in", "lifelong learner",
+"results-driven", "detail-oriented", "dedicated", "driven". "Craft" is fine as a noun for
+the things Patrick makes, never as a verb for writing or ideas.
+
+### Banned patterns
+
+- Em dashes and en dashes as punctuation.
+- "Not just X, but Y", "it isn't X, it's Y", and any other forced contrast.
+- Groups of exactly three used for rhythm. Three real items may be listed plainly.
+- Hype or scene-setting openers, and openers that knock a straw man.
+- Tidy summarizing closers, moral-of-the-story lines, slogans, colon-led aphorisms.
+- Rhetorical questions as hooks. One plain question that points to a link is allowed per
+  page.
+- The same sentence opener three or more times in a row.
+- Setup-and-punchline pairs where the second sentence repeats the first.
+- Bold at the start of every bullet or paragraph. Bold almost nothing.
+- Bullets for things that are really sentences.
+- Emoji, exclamation points, capitals for emphasis, hashtags.
+- Mission or value statements, and "about me" lines that could belong to anyone.
+- Invented warmth ("Feel free to reach out", "Thanks for stopping by").
+- Stacked hedges in one paragraph.
+- Repeating an idea between Home and About, or between a page and its own summary.
+
+### Rules
+
+1. Never invent facts: no jobs, titles, employers, dates, numbers, credentials, opinions,
+   motives or backstory. If a sentence needs a fact you don't have, leave it out and ask.
+   Nothing in [brackets] may be published.
+2. Keep structure the same (headings, order, links, buttons, front matter) unless asked to
+   restructure.
+3. Keep every number exactly as given. If two disagree, flag it; do not pick one.
+4. Say each thing once. Prefer cutting to rewriting.
+5. A page should read fine to someone who has never heard of Patrick. Define a technical
+   term where it first appears, or avoid it.
+6. US spelling.
+7. Headlines and labels stay short.
+8. When Patrick's own words are supplied, keep as much of them as possible.
+9. Before finishing, check the draft against the banned words and patterns above.
+10. Every project page says who it helps and what they can do with it.
 
 ## Work entries
 

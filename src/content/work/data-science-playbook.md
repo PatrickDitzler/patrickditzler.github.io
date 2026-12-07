@@ -1,43 +1,42 @@
 ---
 title: Data Science Playbook
-summary: How I'd go about answering a question when all you have is a table of data.
+summary: Worked examples and templates for answering a question when all you have is a table of data.
 kinds: [Software, Data science]
 repo: https://github.com/PatrickDitzler/data-science-playbook
 ---
 
-Most tutorials stop when the code runs. You get a number and maybe a chart, and nobody
-tells you whether to believe it. I think that last step is the one that matters, so every
-example here keeps going until it says what the answer means.
+Every example in this playbook ends by saying what the answer means. Most tutorials stop at
+the number and the chart, and leave you guessing whether to trust it.
 
-Sometimes it means less than you'd hope. The blood pressure example finds a clear link
-between income and a diagnosis. Then it shows that income barely helps predict one once
-you know a person's age. The second half is the useful part.
+Sometimes the answer means less than you'd hope. In the blood pressure example, income has
+a clear link to a high blood pressure diagnosis. But once you know a person's age, income
+adds almost nothing to the prediction. The example shows both.
 
 ## What's inside
 
-There are 27 worked examples across ten topics. They start with cleaning up messy data (a
-candy survey, a city payroll, the LEGO catalogue) and end with fine-tuning a language model.
+There are 27 worked examples across ten topics. They start with messy data (a candy survey,
+a city payroll, the LEGO catalog) and end with fine-tuning a language model.
 
-There are 25 templates you can copy for your own data. They're sorted by the question
-you're asking, because that's usually the part you know.
+You also get 25 templates to copy and point at your own data. They're sorted by the
+question you're asking, since that's usually the part you already know.
 
-There's a small app with six pages where you can poke at a technique, like forecasting or
-sentiment analysis, and watch what changes. It runs on your computer. I haven't hosted it
-anywhere, so you have to install the playbook to try it.
+A small app has six pages where you can try a technique, like forecasting or sentiment
+analysis, and watch what changes. It runs on your computer. I haven't hosted it anywhere,
+so you need to install the playbook to use it.
 
-It also has instructions for AI assistants, since a lot of analysis gets done with one now.
-Four of them are reviewers that read an analysis and look for the usual mistakes, like a
-model that saw the answer during training.
+A lot of analysis gets done with an AI assistant now, so the repo has instructions for
+those too. They include four reviewers. Each one reads an analysis and checks for a common
+mistake, like a model that saw the answer during training.
 
 ## Where to start
 
 Read the
 [blood pressure survey](https://github.com/PatrickDitzler/data-science-playbook/blob/HEAD/examples/02-statistics/blood-pressure-survey/notebook.ipynb).
-It opens on GitHub with the charts, so there's nothing to install.
+It opens on GitHub with the charts already in it, so you don't need to install anything.
 
-If you already have a question, the
+Already have a question? The
 [problem index](https://github.com/PatrickDitzler/data-science-playbook/blob/HEAD/docs/index.md)
 points you to the template and example that fit it.
 
-To run it yourself, it's one command. The first run takes 5 to 10 minutes and under 1 GB of
-disk. The code is MIT licensed, so take what's useful.
+To run it yourself, setup is one command. The first run takes 5 to 10 minutes and under 1 GB
+of disk. The code is MIT licensed, so take whatever's useful.
