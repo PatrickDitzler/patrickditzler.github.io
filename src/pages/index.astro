@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import WorkList from '../components/WorkList.astro';
-import { getWork } from '../work';
+import { getFeaturedWork, getWork } from '../work';
 
-// The first few pieces of work, shown under the introduction.
-const work = (await getWork()).slice(0, 3);
+const allWork = await getWork();
+const work = getFeaturedWork(allWork, 3);
 ---
 
 <Base>
@@ -17,9 +17,9 @@ const work = (await getWork()).slice(0, 3);
       projects, some art, and a touch of random.
     </p>
 
-    <p class="actions">
+    <div class="actions">
       {
-        work.length > 0 && (
+        allWork.length > 0 && (
           <a class="button primary" href="/work/">
             See the work{' '}
             <span class="arrow" aria-hidden="true">
@@ -29,15 +29,25 @@ const work = (await getWork()).slice(0, 3);
         )
       }
       <a class="button" href="/about/">About me</a>
-    </p>
+    </div>
   </section>
 
   {
     work.length > 0 && (
       <section class="section" aria-labelledby="latest-work">
-        <h2 class="section-title" id="latest-work">
-          <span class="soft">Latest</span> work
-        </h2>
+        <div class="section-head">
+          <h2 class="section-title" id="latest-work">
+            <span class="soft">Latest</span> work
+          </h2>
+          {allWork.length > work.length && (
+            <a class="section-link" href="/work/">
+              All work{' '}
+              <span class="arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          )}
+        </div>
         <WorkList items={work} />
       </section>
     )

@@ -3,9 +3,9 @@
 // With no visible entries it builds nothing, so an empty Work page is never published.
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
 import WorkList from '../../components/WorkList.astro';
-import { kinds } from '../../site';
-import { getWork } from '../../work';
+import { getAdjacentWork, getWork, groupWorkByKind } from '../../work';
 
 export async function getStaticPaths() {
   const entries = await getWork();
@@ -17,53 +17,187 @@ export async function getStaticPaths() {
 }
 
 const { entries, entry } = Astro.props;
-
-// Each piece is listed once, under its first kind, so nothing repeats.
-// "start" keeps the row numbers counting on from one group to the next.
-let count = 0;
-const groups = kinds
-  .map((kind) => ({ kind, items: entries.filter((e) => e.data.kinds[0] === kind) }))
-  .filter((group) => group.items.length > 0)
-  .map((group) => {
-    const start = count + 1;
-    count += group.items.length;
-    return { ...group, start };
-  });
-
+const groups = groupWorkByKind(entries);
 const { Content } = entry ? await render(entry) : { Content: null };
+const adjacent = entry ? getAdjacentWork(entries, entry.id) : {};
+
+const eyebrowParts = entry
+  ? [
+      ...entry.data.kinds,
+      ...(entry.data.date ? [String(entry.data.date.getUTCFullYear())] : []),
+    ]
+  : [];
 ---
 
 {
   entry && Content ? (
     <Base title={entry.data.title} description={entry.data.summary}>
-      {entry.data.draft && <p class="draft">Draft. Only visible on this computer.</p>}
-      <p class="eyebrow">{entry.data.kinds.join(' · ')}</p>
-      <h1>{entry.data.title}</h1>
-      <p class="lede">{entry.data.summary}</p>
-      <Content />
-      <p class="actions">
-        {entry.data.repo && (
-          <a class="button primary" href={entry.data.repo}>
-            See the code on GitHub{' '}
-            <span class="arrow" aria-hidden="true">
-              →
-            </span>
+      <article>
+        {entry.data.draft && <p class="draft">Draft. Only visible on this computer.</p>}
+        <p class="eyebrow">{eyebrowParts.join(' · ')}</p>
+        <h1>{entry.data.title}</h1>
+        <p class="lede">{entry.data.summary}</p>
+        <Prose>
+          <Content />
+        </Prose>
+        <div class="actions">
+          {entry.data.url && (
+            <a class="button primary" href={entry.data.url}>
+              {entry.data.urlLabel ?? 'Open project'}{' '}
+              <span class="arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          )}
+          {entry.data.repo && (
+            <a class:list={['button', !entry.data.url && 'primary']} href={entry.data.repo}>
+              See the code on GitHub
+              {!entry.data.url && (
+                <>
+                  {' '}
+                  <span class="arrow" aria-hidden="true">
+                    →
+                  </span>
+                </>
+              )}
+            </a>
+          )}
+          <a class="button" href="/work/">
+            All work
           </a>
-        )}
-        <a class="button" href="/work/">
-          All work
-        </a>
-      </p>
+        </div>
+      </article>
+      {(adjacent.prev || adjacent.next) && (
+        <nav class="work-pager" aria-label="More work">
+          {adjacent.prev && (
+            <a href={`/work/${adjacent.prev.id}/`}>
+              <span class="pager-label">Previous</span>
+              <span class="pager-title">{adjacent.prev.data.title}</span>
+            </a>
+          )}
+          {adjacent.next && (
+            <a class="pager-next" href={`/work/${adjacent.next.id}/`}>
+              <span class="pager-label">Next</span>
+              <span class="pager-title">{adjacent.next.data.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
     </Base>
   ) : (
     <Base title="Work" description="Things Patrick Ditzler has made.">
-      <h1>Work</h1>
+      <div class="page-head">
+        <h1>Work</h1>
+        <p class="lede">Public projects and other things that turned out, grouped by kind.</p>
+        {groups.length > 1 && (
+          <nav class="kind-nav" aria-label="Jump to kind">
+            {groups.map((group) => (
+              <a href={`#${group.slug}`}>{group.kind}</a>
+            ))}
+          </nav>
+        )}
+      </div>
       {groups.map((group) => (
-        <section class="group">
-          <h2 class="eyebrow">{group.kind}</h2>
+        <section class="group" aria-labelledby={group.slug}>
+          <h2 class="eyebrow" id={group.slug}>
+            {group.kind}
+          </h2>
           <WorkList items={group.items} start={group.start} hideKind={group.kind} />
         </section>
       ))}
     </Base>
   )
 }
+
+<style>
+  .kind-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 0;
+  }
+
+  .kind-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--soft);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color var(--transition),
+      border-color var(--transition);
+  }
+
+  .kind-nav a:hover {
+    border-color: var(--foreground);
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .work-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: var(--section-space);
+  }
+
+  .work-pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 0.75rem;
+    margin-inline: -0.75rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: background-color var(--transition);
+  }
+
+  .work-pager a:hover {
+    background: var(--surface);
+  }
+
+  .work-pager .pager-next {
+    grid-column: 2;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .work-pager .pager-label {
+    color: var(--soft);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .work-pager .pager-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .work-pager a:hover .pager-title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 42rem) {
+    .work-pager {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+
+    .work-pager .pager-next {
+      grid-column: 1;
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+</style>

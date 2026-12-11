@@ -1,0 +1,149 @@
+/*
+  Long-form Markdown typography.
+  Imported only by Prose.astro so non-Markdown pages (Home, About, Work index) stay lean.
+*/
+
+.prose {
+  margin-top: 2rem;
+}
+
+.prose > * {
+  max-width: var(--measure);
+}
+
+.prose > pre,
+.prose > figure,
+.prose > table {
+  max-width: min(100%, 48rem);
+}
+
+.prose h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  scroll-margin-top: 2rem;
+}
+
+.prose h3 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  scroll-margin-top: 2rem;
+}
+
+.prose h4 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.4rem;
+  margin-bottom: 0;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose code {
+  padding: 0.125rem 0.35rem;
+  border-radius: 0.25rem;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+.prose pre {
+  margin: 1.75rem 0;
+  padding: 1.125rem 1.25rem;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* Surface block without decorative side rules, matching the site's no-extra-lines principle. */
+.prose blockquote {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--soft);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose figure {
+  margin: 2rem 0;
+}
+
+.prose figcaption {
+  margin-top: 0.625rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.prose table {
+  width: 100%;
+  margin: 2rem 0;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose th,
+.prose td {
+  padding: 0.625rem 1rem 0.625rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose tbody tr {
+  border-top: 1px solid var(--border);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}

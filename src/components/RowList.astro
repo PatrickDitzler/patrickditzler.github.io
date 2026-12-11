@@ -1,0 +1,91 @@
+---
+// Shared row list pattern for Work, timelines (About/Resume), and future Blog/Notes.
+// One component keeps hover states, hairlines, keyboard focus, and mobile layout in sync.
+
+export interface RowBadge {
+  label: string;
+  variant?: 'default' | 'draft';
+}
+
+export interface RowLink {
+  label: string;
+  href?: string;
+}
+
+export interface RowItem {
+  // Left column label: row number ("01"), date ("Dec 2026"), or year span ("2024 to 2026").
+  lead: string;
+  // Set true when the lead is purely visual numbering ("01"); leave false for dates and years.
+  leadDecorative?: boolean;
+  title: string;
+  // When provided, the entire row links here. Omit for non-linked rows such as timelines.
+  href?: string;
+  summary?: string;
+  // Optional trusted HTML summary when inline links are needed (e.g. site data in src/data/).
+  summaryHtml?: string;
+  badges?: RowBadge[];
+  // Right-aligned text or links (used for company names on timelines).
+  metaLinks?: RowLink[];
+}
+
+interface Props {
+  items: RowItem[];
+  ordered?: boolean;
+  variant?: 'default' | 'dated' | 'timeline';
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { items, ordered = false, variant = 'default', headingLevel = 'h3' } = Astro.props;
+const ListTag = ordered ? 'ol' : 'ul';
+const listClasses = ['rows', variant !== 'default' && `rows--${variant}`];
+---
+
+<ListTag class:list={listClasses}>
+  {
+    items.map((item) => {
+      const hasMeta = (item.badges?.length ?? 0) > 0 || (item.metaLinks?.length ?? 0) > 0;
+      const isLink = Boolean(item.href);
+      return (
+        <li class:list={['row', isLink && 'row--link', hasMeta && 'row--with-meta']}>
+          <span class="row-lead" aria-hidden={item.leadDecorative ? 'true' : undefined}>
+            {item.lead}
+          </span>
+          {isLink ? (
+            <a class="row-title" href={item.href}>
+              {item.title}
+            </a>
+          ) : headingLevel === 'h2' ? (
+            <h2 class="row-title">{item.title}</h2>
+          ) : (
+            <h3 class="row-title">{item.title}</h3>
+          )}
+          {hasMeta && (
+            <span class="row-meta">
+              {item.badges?.map((badge) => (
+                <span class:list={['badge', badge.variant === 'draft' && 'draft']}>
+                  {badge.label}
+                </span>
+              ))}
+              {item.metaLinks?.map((link, i) => (
+                <>
+                  {i > 0 && ', '}
+                  {link.href ? <a href={link.href}>{link.label}</a> : link.label}
+                </>
+              ))}
+            </span>
+          )}
+          {isLink && (
+            <span class="row-arrow" aria-hidden="true">
+              →
+            </span>
+          )}
+          {item.summaryHtml ? (
+            <p class="row-summary" set:html={item.summaryHtml} />
+          ) : (
+            item.summary && <p class="row-summary">{item.summary}</p>
+          )}
+        </li>
+      );
+    })
+  }
+</ListTag>

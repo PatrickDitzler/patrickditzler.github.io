@@ -15,4 +15,5 @@ export const site = {
 
 // The kinds of work, in the order they appear on the Work page.
 // A work entry must use names from this list. Add a new kind here first.
-export const kinds = ['Software', 'Data science', 'Art', 'Design'] as const;
+export const kinds = ['Software', 'Data science', 'AI', 'Art', 'Design'] as const;
+export type Kind = (typeof kinds)[number];

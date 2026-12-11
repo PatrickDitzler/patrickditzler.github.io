@@ -1,0 +1,9 @@
+---
+// Wrapper for long-form Markdown content (Work detail pages, and future Blog/Notes).
+// Importing prose.css here means pages without Markdown never ship these extra CSS rules.
+import '../styles/prose.css';
+---
+
+<div class="prose">
+  <slot />
+</div>

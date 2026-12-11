@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#18181b"/>
-  <text x="16" y="21.5" text-anchor="middle" font-family="system-ui, Arial, sans-serif" font-size="15" font-weight="700" fill="#fafafa">PD</text>
+  <style>
+    rect { fill: #1b1b1b; }
+    text { fill: #f3f1ed; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #ecebe7; }
+      text { fill: #1c1c1b; }
+    }
+  </style>
+  <rect width="32" height="32" rx="7"/>
+  <text x="16" y="21.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.04em">PD</text>
 </svg>

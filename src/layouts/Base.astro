@@ -6,11 +6,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const current = Astro.url.pathname;
+const canonicalUrl = Astro.site ? new URL(current, Astro.site).href : undefined;
 
 // Hide the Work link until there is something to show.
 const hasWork = (await getWork()).length > 0;
@@ -25,18 +27,47 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current.st
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1c1b" media="(prefers-color-scheme: dark)" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="canonical" href={new URL(current, Astro.site)} />
+    {!noindex && canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta name="twitter:card" content="summary" />
+    {!noindex && canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Applies a saved light/dark choice before the page draws, so it never flashes. -->
+    {/* Runs before first paint: marks JS enabled (preventing theme-button CLS) and restores any saved theme. */}
     <script is:inline>
-      try {
-        var saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-      } catch (e) {}
+      (function () {
+        var d = document.documentElement;
+        d.dataset.js = '';
+        try {
+          var s = localStorage.getItem('theme');
+          if (s === 'light' || s === 'dark') d.dataset.theme = s;
+        } catch (e) {}
+      })();
     </script>
+    {/* Zero-JS hover prefetch for same-origin pages; ignores downloadable files such as future resume PDFs. */}
+    <script
+      is:inline
+      type="speculationrules"
+      set:html={JSON.stringify({
+        prefetch: [
+          {
+            where: {
+              and: [
+                { href_matches: '/*' },
+                { not: { href_matches: '/*.pdf' } },
+                { not: { selector_matches: '[download]' } },
+              ],
+            },
+            eagerness: 'moderate',
+          },
+        ],
+      })}
+    />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -52,16 +83,36 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current.st
             ))
           }
         </nav>
-        <!-- Hidden until the script below runs. Without JavaScript the site follows the system theme. -->
-        <button type="button" id="theme-toggle" class="icon-button" hidden>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {/* Hidden by CSS when JS is off (:root:not([data-js])); rendered from first paint when JS is on so nav never shifts. */}
+        <button type="button" id="theme-toggle" class="icon-button">
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+            ></path>
           </svg>
-          <span class="sr-only" id="theme-toggle-label">Switch to dark theme</span>
+          <span class="sr-only" id="theme-toggle-label">Switch theme</span>
         </button>
       </div>
     </header>
@@ -73,7 +124,7 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current.st
         <a href={site.github}>GitHub</a>
         <a href={site.linkedin}>LinkedIn</a>
       </span>
-      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span class="footer-copy">© {new Date().getFullYear()} {site.name}</span>
     </footer>
     <script is:inline>
       (function () {
@@ -82,24 +133,41 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current.st
         var label = document.getElementById('theme-toggle-label');
         if (!button || !label) return;
         var system = window.matchMedia('(prefers-color-scheme: dark)');
-        function theme() {
-          return root.dataset.theme || (system.matches ? 'dark' : 'light');
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        var colors = { light: '#f3f1ed', dark: '#1c1c1b' };
+        function osTheme() {
+          return system.matches ? 'dark' : 'light';
         }
-        function other() {
-          return theme() === 'dark' ? 'light' : 'dark';
+        function activeTheme() {
+          return root.dataset.theme || osTheme();
         }
         function sync() {
-          label.textContent = 'Switch to ' + other() + ' theme';
+          var current = activeTheme();
+          var next = current === 'dark' ? 'light' : 'dark';
+          label.textContent = 'Switch to ' + next + ' theme';
           button.title = label.textContent;
+          for (var i = 0; i < metas.length; i++) {
+            metas[i].content = root.dataset.theme
+              ? colors[current]
+              : i === 0
+                ? colors.light
+                : colors.dark;
+          }
         }
-        button.hidden = false;
         sync();
         button.addEventListener('click', function () {
-          var next = other();
-          root.dataset.theme = next;
-          try {
-            localStorage.setItem('theme', next);
-          } catch (e) {}
+          var next = activeTheme() === 'dark' ? 'light' : 'dark';
+          if (next === osTheme()) {
+            delete root.dataset.theme;
+            try {
+              localStorage.removeItem('theme');
+            } catch (e) {}
+          } else {
+            root.dataset.theme = next;
+            try {
+              localStorage.setItem('theme', next);
+            } catch (e) {}
+          }
           sync();
         });
         system.addEventListener('change', sync);

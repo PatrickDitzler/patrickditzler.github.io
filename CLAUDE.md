@@ -149,21 +149,29 @@ to the "real numbers" rule, for numbers that go stale.
 
 ## Layout
 
-- `src/site.ts`: site name, description, links, and the navigation list.
-- `src/layouts/Base.astro`: the shared page shell (head, header, footer).
-- `src/styles/global.css`: the whole design. Colors and fonts are CSS variables at the top;
-  light and dark themes are both defined there.
-- `src/components/WorkList.astro`: the numbered rows of work, used on Home and Work.
-- `src/pages/`: one file per page. `about.astro` becomes `/about/`.
-- `public/`: files copied as-is (favicon, later the resume PDF).
+- `src/site.ts`: site name, description, links, navigation list, and `kinds` taxonomy.
+- `src/data/history.ts`: typed work history entries, shared by `/about/` and a future `/resume/`.
+- `src/work.ts`: helpers for filtering, featuring, grouping, and stepping between work entries.
+- `src/layouts/Base.astro`: the shared page shell (head, theme bootstrap, Speculation Rules prefetch, header, footer).
+- `src/styles/global.css`: core design tokens, layout, buttons, rows, and print styles. Inlined into every page at build time (`inlineStylesheets: 'always'`), so keep it lean.
+- `src/styles/prose.css`: Markdown long-form typography (`h2`-`h4`, code blocks, tables, blockquotes, figures), imported only through `Prose.astro` so non-Markdown pages do not pay for it.
+- `src/components/RowList.astro`: the shared row pattern (`default`, `dated`, and `timeline` variants).
+- `src/components/WorkList.astro`: maps `work` collection entries onto `RowList.astro`.
+- `src/components/Prose.astro`: wraps Markdown `<Content />` with `prose.css`.
+- `src/pages/`: one file per route (`index.astro`, `about.astro`, `work/[...slug].astro`, `404.astro`, plus zero-dependency `sitemap.xml.ts` and `robots.txt.ts`).
+- `public/`: files copied as-is (adaptive `favicon.svg`, later the resume PDF).
 - `.github/workflows/deploy.yml`: builds and publishes on every push to `main`.
 
 ## Common tasks
 
 - **Add a page:** create `src/pages/<name>.astro` using the `Base` layout, then add it to
-  `nav` in `src/site.ts`.
-- **Edit text:** change the page file directly.
-- **Change the look:** edit the variables in `src/styles/global.css`.
+  `nav` in `src/site.ts` and to `src/pages/sitemap.xml.ts`.
+- **Add a piece of work:** create `src/content/work/<name>.md`. Optional front matter
+  supports `date`, `url` + `urlLabel` (for live demos), `repo`, `featured: true` (to pin
+  on Home once there are more than 3 entries), `order`, and `draft: true`.
+- **Edit text:** change the page file (or `src/data/history.ts` for work history) directly.
+- **Change the look:** edit the variables in `src/styles/global.css`. Put heavier
+  component-specific styles inside that component so unrelated pages stay fast.
 
 ## Commands
 
@@ -178,10 +186,14 @@ Blog. When adding Notes or Blog, use Astro content collections with Markdown fil
 
 Design plan for these, so the site stays one system:
 
-- **Work history:** the numbered-row pattern with the year in place of the number, newest
-  first: role, place, and two or three plain sentences each. All of it must come from the
-  owner; do not write it from guesses.
-- **Blog and Notes:** the same rows with the date in place of the number.
-- **Art:** a grid of images, each with a title and `alt` text; images are the content here.
-- **Components:** `src/components/WorkList.astro` renders the rows. Generalise it when a
-  second kind of list is added; do not make a near copy.
+- **Resume and work history:** reuse `src/data/history.ts` with `RowList.astro`
+  (`ordered variant="timeline"`). Print styles in `global.css` already format the page for paper/PDF.
+- **Blog and Notes:** add a collection in `src/content.config.ts`, list entries with
+  `RowList.astro` (`variant="dated"` and optional status `badges`), wrap `<Content />` in
+  `Prose.astro`, and add published URLs to `src/pages/sitemap.xml.ts` (and an optional
+  zero-dependency `src/pages/rss.xml.ts`).
+- **Art:** add an `art` collection (or `Art` work entries) with Astro's built-in `astro:assets`
+  `<Image>` for automatic WebP/AVIF and explicit dimensions (zero CLS), in a dedicated
+  `ArtGallery.astro` component with scoped styles so other pages ship zero gallery CSS.
+- **Components:** `src/components/RowList.astro` is the single row primitive for Work,
+  timelines, Blog, and Notes; extend it rather than making a near copy.
